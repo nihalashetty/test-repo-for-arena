@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>DRIFT RIDGE — Open World Bike</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- Loading -->
+  <div id="loading">
+    <div class="loading-content">
+      <div class="loader-ring"></div>
+      <h2>Building World</h2>
+      <p id="loading-text">Sculpting mountains...</p>
+    </div>
+  </div>
+
+  <!-- Title Screen -->
+  <div id="title-screen">
+    <div class="title-bg"></div>
+    <div class="title-content">
+      <div class="logo-wrap">
+        <h1 class="logo">DRIFT<br><span>RIDGE</span></h1>
+        <p class="tagline">An open-world freeride. No roads. No rules.</p>
+      </div>
+
+      <div class="title-cards">
+        <div class="card glass">
+          <h3>The Bike</h3>
+          <p>Physics-based momentum, wheelies, drifts, and air.</p>
+          <div class="keys">
+            <span><kbd>W</kbd> accelerate</span>
+            <span><kbd>S</kbd> brake / reverse</span>
+            <span><kbd>A</kbd><kbd>D</kbd> steer</span>
+            <span><kbd>SPACE</kbd> bunny hop</span>
+            <span><kbd>SHIFT</kbd> boost</span>
+            <span><kbd>R</kbd> respawn</span>
+          </div>
+        </div>
+        <div class="card glass">
+          <h3>The World</h3>
+          <p>~4km² of freeride terrain. Hills, forests, ruins, cliff jumps. Find 12 drift gates.</p>
+          <div class="world-stats">
+            <div><strong id="stat-trees">0</strong><span>Trees</span></div>
+            <div><strong>4km²</strong><span>Terrain</span></div>
+            <div><strong>∞</strong><span>Lines</span></div>
+          </div>
+        </div>
+      </div>
+
+      <button id="play-btn">DROP IN <span>▶</span></button>
+      <p class="hint">Best with keyboard + mouse drag to look. Mobile has twin sticks.</p>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="top-bar">
+      <div class="brand">DRIFT RIDGE <span>— FREERIDE MODE</span></div>
+      <div class="top-stats">
+        <div>GATES <b id="hud-gates">0/12</b></div>
+        <div>TIME <b id="hud-time">00:00</b></div>
+      </div>
+    </div>
+
+    <div class="bottom-hud">
+      <div class="speed-cluster">
+        <div class="speed-ring">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" class="track"/>
+            <circle cx="60" cy="60" r="52" class="progress" id="speed-progress"/>
+          </svg>
+          <div class="speed-text">
+            <b id="hud-speed">0</b>
+            <span>KM/H</span>
+          </div>
+        </div>
+        <div class="speed-details">
+          <div class="gear" id="hud-gear">TRACK</div>
+          <div class="dist" id="hud-dist">0.0 KM RIDDEN</div>
+          <div class="boost-bar"><div id="boost-fill"></div></div>
+          <div class="air-hint" id="air-hint"></div>
+        </div>
+      </div>
+
+      <div class="center-compass">
+        <div id="compass">N</div>
+        <div id="altitude">ALT 0m</div>
+      </div>
+
+      <div class="minimap-wrap glass">
+        <canvas id="minimap" width="160" height="160"></canvas>
+        <div class="minimap-label">MAP — DRAG TO LOOK</div>
+      </div>
+    </div>
+
+    <div id="gate-popup">GATE!</div>
+    <div id="trick-popup"></div>
+  </div>
+
+  <!-- Mobile Controls -->
+  <div id="mobile-controls">
+    <div id="joystick-left" class="joystick"><div class="stick"></div></div>
+    <div class="mobile-buttons">
+      <button id="btn-boost">BOOST</button>
+      <button id="btn-jump">JUMP</button>
+    </div>
+    <div id="joystick-right" class="joystick"><div class="stick"></div></div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
